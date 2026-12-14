@@ -112,9 +112,13 @@ const PAGE_ASSERTIONS = {
     "登入所需資訊僅儲存於您的裝置",
     "直接傳送至北科大官方系統",
     "最後更新",
-    "TelemetryDeck",
     "資料保留與刪除",
+    // App 匿名統計：處理者以服務類別描述；關閉統計後仍讀取功能開關要明講
+    "第三方分析與當機診斷服務提供者",
+    "您於 App 內瀏覽之頁面及其先後順序",
     "關閉匿名統計",
+    "關閉匿名統計後，本 App 仍會讀取功能開關",
+    "可能由上述服務提供者於臺灣境外儲存或處理",
     // 網站分析揭露（規格 §4 六項必要涵蓋內容，各取一段不跨插值邊界的字串）
     "網站分析與廣告成效",
     "Google Analytics 4",
@@ -174,11 +178,15 @@ for (const [page, terms] of Object.entries(PAGE_ASSERTIONS)) {
 }
 
 // ── 4b. 已作廢的承諾（留著就會與實際行為不符）──
+// 法律文件只寫服務類別、不寫廠商名稱，換供應商時條文不必改。
+// 網站分析是例外（同意流程與 Google 的服務條款要求寫明 Google Analytics），所以 Google 不在清單內；
+// Apple 也不在清單內：全站平台句「Apple Silicon Mac」與 App Store 連結會出現在每一頁。
+const VENDOR_NAMES = ["TelemetryDeck", "PostHog", "Cloudflare", "CloudKit", "iCloud", "MetricKit", "Firebase", "Crashlytics", "Apple ID"];
 const PAGE_FORBIDDEN = {
   // 官網啟用 opt-in GA4 後，舊文「不使用 cookie／不埋設分析程式」不再為真
-  "privacy/index.html": ["不埋設任何追蹤或分析程式", "不蒐集任何個人資料", "永久停權"],
+  "privacy/index.html": ["不埋設任何追蹤或分析程式", "不蒐集任何個人資料", "永久停權", ...VENDOR_NAMES],
   // 停權改稱「無限期停權」：刪除會員後識別值最長只保存一年，寫「永久」不符實際
-  "terms/index.html": ["永久停權"],
+  "terms/index.html": ["永久停權", ...VENDOR_NAMES],
 };
 for (const [page, terms] of Object.entries(PAGE_FORBIDDEN)) {
   if (!exists(page)) continue;
