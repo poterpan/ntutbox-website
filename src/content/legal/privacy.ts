@@ -13,7 +13,7 @@ const CONTACT = `Instagram [@ntutbox_official](${LINKS.instagram}) 或電子郵�
 export const PRIVACY: LegalDocumentContent = {
   title: "隱私權政策",
   version: "2026-10-28",
-  updated: "2026-10-28",
+  updated: "2026-12-14",
   metaDescription:
     "北科盒子（NTUTBox）隱私權政策：校務帳號密碼不會傳送至本服務之伺服器；北科盒子會員、回報問題與許願牆所蒐集之資料、保存期限及刪除方式。",
   sections: [
@@ -75,7 +75,7 @@ export const PRIVACY: LegalDocumentContent = {
         },
         {
           type: "p",
-          text: "暱稱為公開資訊，會員得隨時於 App 內變更。學號與信箱不會顯示給其他使用者，僅限本服務之管理人員於處理回報、檢舉或停權時存取。信箱另用於寄送驗證碼、刪除確認碼及回報之回覆通知，通知內容僅包含回報標題。",
+          text: "暱稱為公開資訊，會員得隨時於 App 內變更。學號與信箱不會顯示給其他使用者，僅限本服務之管理人員於處理回報、檢舉或停權時存取。信箱另用於寄送驗證碼、刪除確認碼，以及與您使用本服務相關之通知，例如您的回報或許願有新回覆。",
         },
         {
           type: "p",
